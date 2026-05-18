@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-autorepo-maintainer-demo"
+version = "0.1.0"
+description = "Autonomous codebase maintenance workflow demo for agent-driven repository inspection, repair suggestions, tests, and reports."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Hermes Agent Demo"}]
+license = "MIT"
+
+[project.scripts]
+autorepo = "autorepo.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
